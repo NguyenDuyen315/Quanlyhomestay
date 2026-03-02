@@ -1,0 +1,416 @@
+/* ======================
+   BIẾN MÀU + RESET (ĐÃ NÂNG CẤP ĐẸP HƠN)
+====================== */
+:root {
+    --primary: #40E0D0;        /* Turquoise sáng, tươi mát - chủ đạo cho resort/homestay */
+    --primary-dark: #00BFA6;   /* Teal sâu hơn cho hover & accent */
+    --accent: #FFB6C1;         /* Light pink mềm mại thay vì pastel hồng cũ - thêm ấm áp */
+    --accent-hover: #FF8FAB;   /* Pink sáng hơn cho hover */
+    --dark: #1A3C40;          /* Xanh đen sâu, sang trọng thay vì xám xanh cũ */
+    --light: #F0FFFE;         /* Trắng xanh nhạt, sạch sẽ */
+    --gray: #E0F2F1;          /* Xám xanh rất nhẹ cho background card */
+    --text: #2D4A4E;          /* Màu chữ chính */
+}
+
+/* Các biến bổ sung để dễ điều chỉnh */
+:root {
+    --gradient-primary: linear-gradient(135deg, #40E0D0, #00BFA6);
+    --shadow-primary: 0 15px 35px rgba(64, 224, 208, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: 150px; 
+}
+
+/* ======================
+   HEADER + VIDEO HERO
+====================== */
+header {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+
+/* ===== OVERLAY NGẮN HƠN (chỉnh gradient để phần tối tập trung ở dưới) ===== */
+.overlay {
+    position: absolute;
+    inset: 0;
+    /* Gradient tối hơn ở dưới nhưng bắt đầu tối nhẹ hơn từ trên → tạo cảm giác sáng hơn ở phần trên */
+    background: linear-gradient(
+        to bottom,
+        rgba(26,60,64,0.25) 0%,    /* Phần trên sáng hơn (giảm opacity từ 0.4 → 0.25) */
+        rgba(26,60,64,0.45) 40%,   /* Tăng dần tối */
+        rgba(26,60,64,0.65) 70%,   /* Phần giữa-tối */
+        rgba(26,60,64,0.85) 100%   /* Phần dưới tối đậm nhất */
+    );
+    z-index: 2;
+}
+
+/* ======================
+   NAVBAR (DÙNG CHUNG)
+====================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26,60,64,0.4);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(26,60,64,0.95);
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ======================
+   AUTH BUTTONS
+====================== */
+.auth-buttons a {
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.signup-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.signup-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ======================
+   USER MENU + DROPDOWN
+====================== */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.user-menu img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.dropdown a {
+    display: block;
+    padding: 16px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.98rem;
+    transition: 0.3s;
+}
+
+.dropdown a:hover {
+    background: var(--gray);
+    color: var(--primary-dark);
+    padding-left: 28px;
+}
+
+.user-menu:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(5px);
+}
+
+/* ======================
+   HERO CONTENT
+====================== */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+    width: 90%;
+}
+
+.hero-content h1 {
+    font-size: 5.2rem;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+}
+
+.intro-btn {
+    display: inline-block;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 16px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: var(--shadow-primary);
+    transition: 0.4s;
+}
+
+.intro-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(64,224,208,0.3);
+}
+
+/* ======================
+   SEARCH BOX
+====================== */
+.search-box {
+    background: white;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-primary);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 30px auto 0;
+    border: 3px solid var(--primary);
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+    padding: 16px 20px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1rem;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 200px;
+    background: var(--gray);
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.search-box button {
+    background: var(--gradient-primary);
+    color: white;
+    cursor: pointer;
+    padding: 16px 60px;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.search-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-primary);
+}
+
+/* ======================
+   PAGE CONTAINER
+====================== */
+.page-container {
+    padding-top: 140px;
+    padding-bottom: 50px;
+}
+
+/* ======================
+   LOCATIONS / CARD
+====================== */
+.locations {
+    padding: 100px 5%;
+    text-align: center;
+    background: white;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin-bottom: 60px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(64,224,208,0.15);
+    transition: all 0.4s ease;
+    border: 1px solid var(--gray);
+}
+
+.card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 30px 60px rgba(64,224,208,0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 32px;
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.card-text {
+    color: #555;
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+
+.price {
+    font-size: 1.6rem;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 20px;
+    font-weight: 600;
+    transition: 0.4s;
+    box-shadow: var(--shadow-primary);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(64,224,208,0.3);
+}
+
+/* ======================
+   MAIN CONTENT & FOOTER
+====================== */
+.main-content {
+    padding: 20px;
+}
+
+footer {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 80px 5% 40px;
+    text-align: center;
+}
+
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-page .main-content {
+    flex: 1;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3.8rem; }
+    .hero-content p { font-size: 1.3rem; }
+    .search-box { flex-direction: column; padding: 25px; }
+    .nav-links { gap: 15px; }
+    .grid { gap: 30px; }
+}

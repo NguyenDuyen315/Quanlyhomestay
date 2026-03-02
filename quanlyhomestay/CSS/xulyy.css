@@ -1,0 +1,194 @@
+/* =============== MODAL ĐĂNG NHẬP / ĐĂNG KÝ - DESIGN HIỆN ĐẠI 2025 =============== */
+.modal {
+    display: none; /* ẩn mặc định */
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.modal.active {
+    display: flex; /* hiển thị khi có class active */
+}
+
+.modal-content {
+    background: white;
+    padding: 48px 40px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 30px 80px rgba(64, 224, 208, 0.3);
+    position: relative;
+    animation: slideUp 0.5s ease;
+    border: 1px solid rgba(64, 224, 208, 0.2);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Nút đóng */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 34px;
+    font-weight: 300;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+    transform: rotate(90deg);
+}
+
+/* Tiêu đề */
+.modal h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #1a3c40;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.modal .subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 32px;
+}
+
+/* Input */
+.modal input {
+    width: 100%;
+    padding: 16px 18px;
+    margin: 12px 0;
+    border: 2px solid #e0f2f1;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    background: #f8fffe;
+    transition: all 0.3s ease;
+}
+
+.modal input:focus {
+    outline: none;
+    border-color: #40e0d0;
+    background: white;
+    box-shadow: 0 0 0 5px rgba(64, 224, 208, 0.2);
+    transform: translateY(-2px);
+}
+
+.modal input::placeholder {
+    color: #94a3b8;
+}
+
+/* Button chính */
+.modal button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #40e0d0, #00bfa6);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(64, 224, 208, 0.35);
+}
+
+.modal button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(64, 224, 208, 0.45);
+    background: linear-gradient(135deg, #00bfa6, #009f8a);
+}
+
+.modal button:active {
+    transform: translateY(-1px);
+}
+
+/* Chuyển form (Đăng nhập ↔ Đăng ký) */
+.switch-text {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 1rem;
+    color: #64748b;
+}
+
+.switch-text a {
+    color: #40e0d0;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed #40e0d0;
+    transition: 0.3s;
+}
+
+.switch-text a:hover {
+    color: #00bfa6;
+    border-bottom: 1px solid #00bfa6;
+}
+
+/* Thông báo lỗi / thành công */
+.error-msg, .success-msg {
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 16px 0;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    animation: slideDown 0.4s ease;
+}
+
+.error-msg {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.success-msg {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 40px 28px;
+        border-radius: 24px;
+    }
+    .modal h2 {
+        font-size: 2.1rem;
+    }
+    .modal button {
+        padding: 16px;
+    }
+}

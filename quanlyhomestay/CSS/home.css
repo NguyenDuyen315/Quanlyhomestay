@@ -1,0 +1,367 @@
+/* ======================
+   BIẾN MÀU + RESET
+====================== */
+:root {
+    --primary: #64C9B8;
+    --primary-dark: #48b8a5;
+    --accent: #FFD7E0;
+    --dark: #2d4a4e;
+    --light: #f8fffe;
+    --gray: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--light);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ======================
+   HEADER + VIDEO HERO
+====================== */
+header {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.55));
+    z-index: 2;
+}
+
+/* ======================
+   NAVBAR (DÙNG CHUNG)
+====================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(0,0,0,0.9);
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ======================
+   AUTH BUTTONS
+====================== */
+.auth-buttons a {
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.signup-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.signup-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ======================
+   USER MENU + DROPDOWN
+====================== */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.user-menu img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #fff;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+
+.dropdown a {
+    display: block;
+    padding: 14px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.dropdown a:hover {
+    background: #f0fffc;
+    color: var(--primary);
+}
+
+.user-menu:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ======================
+   HERO CONTENT
+====================== */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+    width: 90%;
+}
+
+.hero-content h1 {
+    font-size: 5.2rem;
+    margin-bottom: 25px;
+    text-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+}
+
+.intro-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.intro-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ======================
+   SEARCH BOX
+====================== */
+.search-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(100,201,184,0.3);
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 30px auto 0;
+    border: 3px solid var(--primary);
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 200px;
+    background: #f0fffc;
+    border: 2px solid var(--gray);
+}
+
+.search-box button {
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    padding: 16px 50px;
+    font-weight: bold;
+}
+
+/* ======================
+   PAGE CONTAINER (PAGE CON)
+====================== */
+.page-container {
+    padding-top: 140px;
+    padding-bottom: 50px;
+}
+
+/* ======================
+   LOCATIONS / CARD
+====================== */
+.locations {
+    padding: 100px 5%;
+    text-align: center;
+    background: white;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin-bottom: 60px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(100,201,184,0.15);
+    transition: all 0.4s;
+    border: 1px solid var(--gray);
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(100,201,184,0.3);
+}
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 28px;
+}
+
+.card-title {
+    font-size: 1.7rem;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.card-text {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+.main-content {
+    flex: 1; /* chiếm hết không gian còn lại giữa header và footer */
+    padding: 20px;
+    box-sizing: border-box;
+}
+/* ======================
+   FOOTER
+====================== */
+footer {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 80px 5% 40px;
+    text-align: center;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3.5rem; }
+    .hero-content p { font-size: 1.2rem; }
+    .search-box { flex-direction: column; padding: 20px; }
+    .nav-links { gap: 15px; }
+}
